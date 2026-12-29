@@ -1,0 +1,43 @@
+[package]
+name = "pba-mcp-shield"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Purpose Built Automation MCP-Shield: single-source 29-vector static manifest auditor, SSRF-pinned live DAST scanner, SARIF 2.1.0 + SHA-256 receipt verifier, and hardened MCP/Web UI server."
+repository = "https://github.com/purposebuiltautomation/pba-mcp-shield"
+
+[lib]
+name = "pba_mcp_shield"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pba-mcp-shield"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+axum = "0.8"
+base64 = "0.22"
+clap = { version = "4.6", features = ["derive", "env"] }
+ed25519-dalek = "3.0"
+hex = "0.4"
+libc = "0.2"
+rand = "0.9"
+regex = "1.12"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "rustls-tls-webpki-roots"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"
+time = { version = "0.3", features = ["formatting", "parsing"] }
+tokio = { version = "1.50", features = ["macros", "rt-multi-thread", "net", "signal", "time"] }
+url = "2.5"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
